@@ -1,0 +1,78 @@
+.goal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.goal-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.goal-deadline {
+  margin: 3px 0 0 0;
+  font-size: 13px;
+  color: var(--bt-muted);
+}
+
+.goal-percent {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--bt-primary);
+}
+
+.goal-percent.reached {
+  color: var(--bt-success);
+}
+
+.goal-amounts {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--bt-muted);
+  font-weight: 400;
+  font-size: 14px;
+  font-family: "Inter", sans-serif;
+}
+
+.goal-note {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bt-success);
+}
+
+.goal-note i {
+  margin-right: 5px;
+}
+
+.goal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--bt-border);
+  padding-top: 12px;
+}
+
+.add-money-button {
+  margin-right: auto;
+  font-size: 13px;
+  padding: 7px 14px;
+}
+
+.row-button {
+  font-size: 13px;
+  padding: 7px 12px;
+}

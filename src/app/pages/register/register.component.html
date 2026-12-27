@@ -1,0 +1,102 @@
+<div class="auth-layout">
+  <section class="auth-brand">
+    <div class="brand">
+      <span class="brand-mark">
+        <i class="pi pi-chart-line"></i>
+      </span>
+      <span class="brand-name">Budgetly</span>
+    </div>
+
+    <div class="brand-pitch">
+      <h1>Know where every pound goes.</h1>
+      <p>
+        Track income and expenses, set monthly budgets, and watch your savings
+        goals grow &mdash; all in one dashboard.
+      </p>
+    </div>
+
+    <div class="brand-footer">
+      <span>Budgets by category</span>
+      <span>Recurring expenses</span>
+      <span>Savings goals</span>
+    </div>
+  </section>
+
+  <section class="auth-form-side">
+    <div class="auth-form">
+      <h2>Create your account</h2>
+      <p class="auth-subtitle">Start tracking your budget in under a minute.</p>
+
+      <form [formGroup]="formdata" (ngSubmit)="onSubmit()">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" type="text" formControlName="name" placeholder="Your name"
+                 [ngClass]="{ 'invalid': formdata.get('name')?.invalid && formdata.get('name')?.touched }">
+          <div class="error" *ngIf="formdata.get('name')?.invalid && formdata.get('name')?.touched">
+            <span *ngIf="formdata.get('name')?.errors?.['required']">Name is required.</span>
+            <span *ngIf="formdata.get('name')?.errors?.['minlength']">Name must be at least 3 characters.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" placeholder="you@example.com"
+                 [ngClass]="{ 'invalid': formdata.get('email')?.invalid && formdata.get('email')?.touched }">
+          <div class="error" *ngIf="formdata.get('email')?.invalid && formdata.get('email')?.touched">
+            <span *ngIf="formdata.get('email')?.errors?.['required']">Email is required.</span>
+            <span *ngIf="formdata.get('email')?.errors?.['email']">Enter a valid email address.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" formControlName="password" placeholder="Min. 6 characters"
+                 [ngClass]="{ 'invalid': formdata.get('password')?.invalid && formdata.get('password')?.touched }">
+          <div class="error" *ngIf="formdata.get('password')?.invalid && formdata.get('password')?.touched">
+            <span *ngIf="formdata.get('password')?.errors?.['required']">Password is required.</span>
+            <span *ngIf="formdata.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="Repeat password"
+                 [ngClass]="{ 'invalid': formdata.get('confirmPassword')?.touched && (formdata.get('confirmPassword')?.invalid || passwordsMismatch()) }">
+          <div class="error" *ngIf="formdata.get('confirmPassword')?.touched">
+            <span *ngIf="formdata.get('confirmPassword')?.errors?.['required']">Please repeat your password.</span>
+            <span *ngIf="!formdata.get('confirmPassword')?.errors?.['required'] && passwordsMismatch()">Passwords do not match.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency" formControlName="currency">
+            <option *ngFor="let currency of currencies; trackBy: trackByCode" [value]="currency.code">
+              {{ currency.code }} &mdash; {{ currency.label }}
+            </option>
+          </select>
+        </div>
+
+        <div class="field-checkbox">
+          <input id="terms" type="checkbox" formControlName="terms">
+          <label for="terms">I agree to the Terms and Privacy Policy</label>
+        </div>
+        <div class="error terms-error" *ngIf="formdata.get('terms')?.invalid && formdata.get('terms')?.touched">
+          You must accept the terms to continue.
+        </div>
+
+        <button type="submit" class="bt-button bt-button-block"
+                [disabled]="formdata.invalid || passwordsMismatch() || loading">
+          {{ loading ? 'Creating account...' : 'Create account' }}
+        </button>
+      </form>
+
+      <p class="error server-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a routerLink="/login">Log in</a>
+      </p>
+    </div>
+  </section>
+</div>

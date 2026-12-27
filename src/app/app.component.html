@@ -1,0 +1,7 @@
+<div class="layout" [ngClass]="{ 'with-sidebar': user }">
+  <app-navbar *ngIf="user"></app-navbar>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,20 @@
+.track {
+  height: 9px;
+  border-radius: 999px;
+  background: #E6EBEB;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--bt-primary);
+}
+
+.fill.warning {
+  background: var(--bt-warning);
+}
+
+.fill.over {
+  background: var(--bt-danger);
+}

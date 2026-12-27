@@ -1,0 +1,90 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Income</h1>
+    <p class="page-subtitle">Every income source you have recorded, newest first.</p>
+  </div>
+  <a pButton class="bt-button" routerLink="/income/new">
+    <i class="pi pi-plus"></i>
+    Add income
+  </a>
+</div>
+
+<div class="card filters">
+  <div class="field">
+    <label for="source">Source</label>
+    <p-dropdown inputId="source" [options]="sourceOptions" [(ngModel)]="selectedSource"
+                styleClass="filter-dropdown"></p-dropdown>
+  </div>
+
+  <div class="field">
+    <label for="month">Month</label>
+    <p-dropdown inputId="month" [options]="monthOptions" [(ngModel)]="selectedMonth"
+                styleClass="filter-dropdown"></p-dropdown>
+  </div>
+
+  <button pButton type="button" class="bt-button bt-button-ghost clear-button" (click)="onClearFilters()">
+    Clear filters
+  </button>
+
+  <div class="filter-total">
+    <span class="filter-total-label">Showing</span>
+    <strong>{{ total | currency: currency : 'symbol' : '1.2-2' }}</strong>
+    <span class="filter-total-label">across {{ filteredIncomes.length }} item(s)</span>
+  </div>
+</div>
+
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div class="card list-card">
+  <div class="empty-state" *ngIf="loading; else incomeTable">
+    <i class="pi pi-spin pi-spinner"></i>
+    Loading your income...
+  </div>
+
+  <ng-template #incomeTable>
+    <p-table [value]="filteredIncomes" [paginator]="filteredIncomes.length > 10" [rows]="10" dataKey="id">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Source</th>
+          <th>Date</th>
+          <th class="right">Amount</th>
+          <th class="right">Actions</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-income>
+        <tr>
+          <td>
+            <span class="income-source">{{ income.source }}</span>
+            <p-tag *ngIf="income.recurring" severity="success" value="Recurring" icon="pi pi-replay"></p-tag>
+          </td>
+          <td class="muted">{{ income.date | date: 'dd MMM yyyy' }}</td>
+          <td class="right amount">{{ income.amount | currency: currency : 'symbol' : '1.2-2' }}</td>
+          <td class="right">
+            <a pButton class="bt-button bt-button-ghost row-button" [routerLink]="['/income', income.id]">
+              <i class="pi pi-pencil"></i>
+              Edit
+            </a>
+            <button pButton type="button" class="bt-button bt-button-danger row-button" (click)="onDelete(income)">
+              <i class="pi pi-trash"></i>
+              Delete
+            </button>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="4">
+            <div class="empty-state">
+              <i class="pi pi-inbox"></i>
+              <p *ngIf="incomes.length === 0">You have not added any income yet.</p>
+              <p *ngIf="incomes.length > 0">No income matches these filters.</p>
+              <a pButton class="bt-button" routerLink="/income/new">Add your first income</a>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </ng-template>
+</div>

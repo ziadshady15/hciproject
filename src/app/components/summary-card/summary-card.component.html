@@ -1,0 +1,5 @@
+<div class="card summary-card">
+  <p class="summary-label">{{ label | uppercase }}</p>
+  <p class="summary-value">{{ value | currency: currency : 'symbol' : '1.0-0' }}</p>
+  <p class="summary-hint" [ngClass]="tone">{{ hint }}</p>
+</div>

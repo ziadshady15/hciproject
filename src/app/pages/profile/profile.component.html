@@ -1,0 +1,63 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Profile</h1>
+    <p class="page-subtitle">Your account details, stored in your Budgetly profile.</p>
+  </div>
+</div>
+
+<div class="profile-layout">
+  <div class="card form-card">
+    <h2 class="card-title">Edit profile</h2>
+
+    <form [formGroup]="formdata" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" type="text" formControlName="name" placeholder="Your name"
+               [ngClass]="{ 'invalid': formdata.get('name')?.invalid && formdata.get('name')?.touched }">
+        <div class="error" *ngIf="formdata.get('name')?.invalid && formdata.get('name')?.touched">
+          <span *ngIf="formdata.get('name')?.errors?.['required']">Name is required.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="currency">Currency</label>
+        <select id="currency" formControlName="currency">
+          <option *ngFor="let currency of currencies; trackBy: trackByCode" [value]="currency.code">
+            {{ currency.code }} &mdash; {{ currency.label }}
+          </option>
+        </select>
+      </div>
+
+      <p class="hint">Changing the currency updates every amount shown across the app.</p>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <p class="saved" *ngIf="savedMessage">
+        <i class="pi pi-check-circle"></i>
+        {{ savedMessage }}
+      </p>
+
+      <div class="form-actions">
+        <button pButton type="submit" class="bt-button" [disabled]="formdata.invalid || saving">
+          {{ saving ? 'Saving...' : 'Save profile' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card details-card" *ngIf="userObservable | async as currentUser">
+    <h2 class="card-title">Account</h2>
+
+    <div class="profile-row">
+      <span class="profile-label">Name</span>
+      <span class="profile-value">{{ currentUser.name }}</span>
+    </div>
+    <div class="profile-row">
+      <span class="profile-label">Email</span>
+      <span class="profile-value">{{ currentUser.email }}</span>
+    </div>
+    <div class="profile-row">
+      <span class="profile-label">Currency</span>
+      <span class="profile-value">{{ currentUser.currency | uppercase }}</span>
+    </div>
+  </div>
+</div>

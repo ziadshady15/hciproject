@@ -1,0 +1,129 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Reports</h1>
+    <p class="page-subtitle">How {{ monthLabel(selectedMonth) }} actually went.</p>
+  </div>
+
+  <div class="field month-field">
+    <label for="month">Month</label>
+    <p-dropdown inputId="month" [options]="monthOptions" [(ngModel)]="selectedMonth"
+                (onChange)="onMonthChange()" styleClass="filter-dropdown"></p-dropdown>
+  </div>
+</div>
+
+<div class="report-row">
+  <div class="card">
+    <h2 class="card-title">Income vs expenses</h2>
+
+    <table class="report-table">
+      <tbody>
+        <tr>
+          <td>Total income</td>
+          <td class="right amount income">{{ totalIncome | currency: currency : 'symbol' : '1.2-2' }}</td>
+        </tr>
+        <tr>
+          <td>Total expenses</td>
+          <td class="right amount expense">{{ totalExpenses | currency: currency : 'symbol' : '1.2-2' }}</td>
+        </tr>
+        <tr class="total-row">
+          <td>Net saving</td>
+          <td class="right amount" [ngClass]="netSaving < 0 ? 'negative' : 'income'">
+            {{ netSaving | currency: currency : 'symbol' : '1.2-2' }}
+          </td>
+        </tr>
+        <tr>
+          <td>Saving rate</td>
+          <td class="right amount" [ngClass]="savingRate < 0 ? 'negative' : 'income'">
+            {{ savingRate | percent: '1.0-1' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card chart-card">
+    <h2 class="card-title">{{ monthLabel(selectedMonth) | uppercase }}</h2>
+    <div class="chart-holder">
+      <p-chart type="bar" [data]="chartData" [options]="chartOptions" height="240px"></p-chart>
+    </div>
+  </div>
+</div>
+
+<div class="card variance-card">
+  <h2 class="card-title">Budget variance</h2>
+  <p class="card-note">Limit minus what you spent. A negative number means you went over.</p>
+
+  <table class="report-table" *ngIf="variances.length > 0; else noVariance">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th class="right">Limit</th>
+        <th class="right">Spent</th>
+        <th class="right">Variance</th>
+        <th class="right">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of variances; trackBy: trackByCategory">
+        <td><strong>{{ item.category }}</strong></td>
+        <td class="right amount">{{ item.limit | currency: currency : 'symbol' : '1.0-0' }}</td>
+        <td class="right amount">{{ item.spent | currency: currency : 'symbol' : '1.0-0' }}</td>
+        <td class="right amount" [ngClass]="item.variance < 0 ? 'negative' : 'income'">
+          {{ item.variance | currency: currency : 'symbol' : '1.0-0' }}
+        </td>
+        <td class="right">
+          <span class="badge status-badge"
+                [ngClass]="item.limit > 0 ? ((item.spent / item.limit) * 100 > 100 ? 'over' : ((item.spent / item.limit) * 100 >= 85 ? 'warning' : 'safe')) : 'safe'">
+            {{ (item.limit > 0 ? (item.spent / item.limit) * 100 : 0) | budgetStatus }}
+          </span>
+        </td>
+      </tr>
+      <tr class="total-row">
+        <td><strong>Total</strong></td>
+        <td></td>
+        <td></td>
+        <td class="right amount" [ngClass]="totalVariance < 0 ? 'negative' : 'income'">
+          {{ totalVariance | currency: currency : 'symbol' : '1.0-0' }}
+        </td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noVariance>
+    <div class="empty-state">
+      <i class="pi pi-wallet"></i>
+      <p>No budgets set for {{ monthLabel(selectedMonth) }}.</p>
+    </div>
+  </ng-template>
+</div>
+
+<div class="card">
+  <h2 class="card-title">Savings progress</h2>
+
+  <div class="goal-list" *ngIf="sortedGoals.length > 0; else noGoals">
+    <div class="goal-row" *ngFor="let goal of sortedGoals; trackBy: trackById">
+      <div class="goal-row-head">
+        <strong>{{ goal.name }}</strong>
+        <span class="muted">
+          {{ goal.savedAmount | currency: currency : 'symbol' : '1.0-0' }} of
+          {{ goal.targetAmount | currency: currency : 'symbol' : '1.0-0' }} &middot;
+          by {{ goal.deadline | date: 'dd MMM yyyy' }}
+        </span>
+        <span class="goal-percent">
+          {{ (goal.targetAmount > 0 ? goal.savedAmount / goal.targetAmount : 0) | percent: '1.0-0' }}
+        </span>
+      </div>
+      <app-progress-bar
+        [percent]="goal.targetAmount > 0 ? (goal.savedAmount / goal.targetAmount) * 100 : 0"
+        status="safe"></app-progress-bar>
+    </div>
+  </div>
+
+  <ng-template #noGoals>
+    <div class="empty-state">
+      <i class="pi pi-flag"></i>
+      <p>No savings goals yet.</p>
+    </div>
+  </ng-template>
+</div>

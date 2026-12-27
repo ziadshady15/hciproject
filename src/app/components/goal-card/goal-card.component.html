@@ -1,0 +1,43 @@
+<div class="card goal-card">
+  <div class="goal-head">
+    <div>
+      <h3 class="goal-name">{{ goal.name }}</h3>
+      <p class="goal-deadline">by {{ goal.deadline | date: 'MMM yyyy' }}</p>
+    </div>
+    <span class="goal-percent" [ngClass]="{ 'reached': reached }">
+      {{ percentSaved / 100 | percent: '1.0-0' }}
+    </span>
+  </div>
+
+  <app-progress-bar [percent]="percentSaved" status="safe"></app-progress-bar>
+
+  <p class="goal-amounts">
+    {{ goal.savedAmount | currency: currency : 'symbol' : '1.2-2' }}
+    <span class="muted">of {{ goal.targetAmount | currency: currency : 'symbol' : '1.2-2' }}</span>
+  </p>
+
+  <p class="goal-note" *ngIf="reached; else stillSaving">
+    <i class="pi pi-check-circle"></i>
+    Goal reached.
+  </p>
+  <ng-template #stillSaving>
+    <p class="goal-note muted">
+      {{ remaining | currency: currency : 'symbol' : '1.2-2' }} still to save.
+    </p>
+  </ng-template>
+
+  <div class="goal-actions">
+    <button pButton type="button" class="bt-button add-money-button" (click)="onAddMoney()">
+      <i class="pi pi-plus"></i>
+      Add money
+    </button>
+    <button pButton type="button" class="bt-button bt-button-ghost row-button" (click)="onEdit()">
+      <i class="pi pi-pencil"></i>
+      Edit
+    </button>
+    <button pButton type="button" class="bt-button bt-button-danger row-button" (click)="onRemove()">
+      <i class="pi pi-trash"></i>
+      Delete
+    </button>
+  </div>
+</div>

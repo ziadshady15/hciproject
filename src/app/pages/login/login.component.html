@@ -1,0 +1,64 @@
+<div class="auth-layout">
+  <section class="auth-brand">
+    <div class="brand">
+      <span class="brand-mark">
+        <i class="pi pi-chart-line"></i>
+      </span>
+      <span class="brand-name">Budgetly</span>
+    </div>
+
+    <div class="brand-pitch">
+      <h1>Know where every pound goes.</h1>
+      <p>
+        Track income and expenses, set monthly budgets, and watch your savings
+        goals grow &mdash; all in one dashboard.
+      </p>
+    </div>
+
+    <div class="brand-footer">
+      <span>Budgets by category</span>
+      <span>Recurring expenses</span>
+      <span>Savings goals</span>
+    </div>
+  </section>
+
+  <section class="auth-form-side">
+    <div class="auth-form">
+      <h2>Welcome back</h2>
+      <p class="auth-subtitle">Log in to your account to continue.</p>
+
+      <form [formGroup]="formdata" (ngSubmit)="onSubmit()">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" placeholder="you@example.com"
+                 [ngClass]="{ 'invalid': formdata.get('email')?.invalid && formdata.get('email')?.touched }">
+          <div class="error" *ngIf="formdata.get('email')?.invalid && formdata.get('email')?.touched">
+            <span *ngIf="formdata.get('email')?.errors?.['required']">Email is required.</span>
+            <span *ngIf="formdata.get('email')?.errors?.['email']">Enter a valid email address.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" formControlName="password" placeholder="Min. 6 characters"
+                 [ngClass]="{ 'invalid': formdata.get('password')?.invalid && formdata.get('password')?.touched }">
+          <div class="error" *ngIf="formdata.get('password')?.invalid && formdata.get('password')?.touched">
+            <span *ngIf="formdata.get('password')?.errors?.['required']">Password is required.</span>
+            <span *ngIf="formdata.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</span>
+          </div>
+        </div>
+
+        <button type="submit" class="bt-button bt-button-block" [disabled]="formdata.invalid || loading">
+          {{ loading ? 'Logging in...' : 'Log in' }}
+        </button>
+      </form>
+
+      <p class="error server-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <a routerLink="/register">Create one</a>
+      </p>
+    </div>
+  </section>
+</div>

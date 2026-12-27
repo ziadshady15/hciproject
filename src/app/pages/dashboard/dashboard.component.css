@@ -1,0 +1,145 @@
+.header-tools {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.month-field {
+  margin-bottom: 0;
+  min-width: 190px;
+}
+
+:host ::ng-deep .filter-dropdown {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.chart-card {
+  min-width: 0;
+}
+
+.chart-holder {
+  height: 260px;
+}
+
+.panel-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-head .card-title {
+  margin-bottom: 0;
+}
+
+.panel-head a {
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.panel-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.panel-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bt-primary);
+}
+
+.panel-note.warning {
+  color: var(--bt-warning);
+}
+
+.panel-note.over {
+  color: var(--bt-danger);
+}
+
+.muted {
+  color: var(--bt-muted);
+  font-weight: 400;
+}
+
+.goal-percent {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  color: var(--bt-primary);
+}
+
+.transaction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--bt-border);
+}
+
+.transaction:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.transaction strong {
+  font-size: 14px;
+}
+
+.transaction-meta {
+  margin: 3px 0 0 0;
+  font-size: 12px;
+  color: var(--bt-muted);
+}
+
+.transaction-amount {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.transaction-amount.income {
+  color: var(--bt-primary);
+}
+
+.transaction-amount.expense {
+  color: var(--bt-text);
+}

@@ -1,0 +1,59 @@
+.profile-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.form-card {
+  width: 360px;
+  flex-shrink: 0;
+}
+
+.details-card {
+  flex: 1;
+  min-width: 300px;
+}
+
+.hint {
+  margin: -6px 0 18px 0;
+  font-size: 13px;
+  color: var(--bt-muted);
+}
+
+.saved {
+  margin: 0 0 14px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bt-success);
+}
+
+.saved i {
+  margin-right: 5px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--bt-border);
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-label {
+  color: var(--bt-muted);
+  font-size: 14px;
+}
+
+.profile-value {
+  font-weight: 600;
+}

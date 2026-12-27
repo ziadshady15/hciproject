@@ -1,0 +1,137 @@
+.month-field {
+  margin-bottom: 0;
+  min-width: 200px;
+}
+
+:host ::ng-deep .filter-dropdown {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.report-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.chart-card {
+  min-width: 0;
+}
+
+.chart-holder {
+  height: 240px;
+}
+
+.card-note {
+  margin: -8px 0 18px 0;
+  font-size: 13px;
+  color: var(--bt-muted);
+}
+
+.variance-card {
+  margin-bottom: 18px;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.report-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+  padding: 0 0 10px 0;
+  border-bottom: 1px solid var(--bt-border);
+}
+
+.report-table th.right {
+  text-align: right;
+}
+
+.report-table td {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--bt-border);
+  font-size: 14px;
+}
+
+.report-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.total-row td {
+  border-top: 2px solid var(--bt-border);
+  font-weight: 600;
+}
+
+.right {
+  text-align: right;
+}
+
+.amount {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.amount.income {
+  color: var(--bt-primary);
+}
+
+.amount.expense {
+  color: var(--bt-warning);
+}
+
+.amount.negative {
+  color: var(--bt-danger);
+}
+
+.status-badge.safe {
+  background: #E6F4F2;
+  color: var(--bt-primary);
+}
+
+.status-badge.warning {
+  background: #FDF1E3;
+  color: var(--bt-warning);
+}
+
+.status-badge.over {
+  background: #FDECEC;
+  color: var(--bt-danger);
+}
+
+.goal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.goal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.goal-row-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.goal-row-head .muted {
+  color: var(--bt-muted);
+  font-size: 13px;
+  margin-right: auto;
+}
+
+.goal-percent {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  color: var(--bt-primary);
+}

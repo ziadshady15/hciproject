@@ -1,0 +1,98 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Goals</h1>
+    <p class="page-subtitle">Save towards the things you are planning for.</p>
+  </div>
+  <div class="header-total">
+    <span class="header-total-label">Saved</span>
+    <strong>{{ totalSaved | currency: currency : 'symbol' : '1.2-2' }}</strong>
+    <span class="header-total-label">of {{ totalTarget | currency: currency : 'symbol' : '1.2-2' }}</span>
+  </div>
+</div>
+
+<div class="goals-layout">
+  <div class="card form-card">
+    <h2 class="card-title">{{ editId ? 'Edit goal' : 'New goal' }}</h2>
+
+    <form [formGroup]="formdata" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="name">Goal name</label>
+        <input id="name" type="text" formControlName="name" placeholder="Summer vacation"
+               [ngClass]="{ 'invalid': formdata.get('name')?.invalid && formdata.get('name')?.touched }">
+        <div class="error" *ngIf="formdata.get('name')?.invalid && formdata.get('name')?.touched">
+          <span *ngIf="formdata.get('name')?.errors?.['required']">A name is required.</span>
+          <span *ngIf="formdata.get('name')?.errors?.['minlength']">The name must be at least 3 characters.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="targetAmount">Target amount</label>
+        <input id="targetAmount" type="number" step="1" formControlName="targetAmount" placeholder="0"
+               [ngClass]="{ 'invalid': formdata.get('targetAmount')?.invalid && formdata.get('targetAmount')?.touched }">
+        <div class="error" *ngIf="formdata.get('targetAmount')?.invalid && formdata.get('targetAmount')?.touched">
+          <span *ngIf="formdata.get('targetAmount')?.errors?.['required']">A target is required.</span>
+          <span *ngIf="formdata.get('targetAmount')?.errors?.['min']">The target must be at least 1.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="savedAmount">Saved so far</label>
+        <input id="savedAmount" type="number" step="1" formControlName="savedAmount" placeholder="0"
+               [ngClass]="{ 'invalid': formdata.get('savedAmount')?.invalid && formdata.get('savedAmount')?.touched }">
+        <div class="error" *ngIf="formdata.get('savedAmount')?.invalid && formdata.get('savedAmount')?.touched">
+          <span *ngIf="formdata.get('savedAmount')?.errors?.['required']">Enter how much you have saved.</span>
+          <span *ngIf="formdata.get('savedAmount')?.errors?.['min']">This cannot be negative.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="deadline">Deadline</label>
+        <input id="deadline" type="date" formControlName="deadline"
+               [ngClass]="{ 'invalid': formdata.get('deadline')?.invalid && formdata.get('deadline')?.touched }">
+        <div class="error" *ngIf="formdata.get('deadline')?.invalid && formdata.get('deadline')?.touched">
+          <span *ngIf="formdata.get('deadline')?.errors?.['required']">A deadline is required.</span>
+        </div>
+      </div>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="form-actions">
+        <button pButton type="button" class="bt-button bt-button-ghost" *ngIf="editId" (click)="onCancelEdit()">
+          Cancel
+        </button>
+        <button pButton type="submit" class="bt-button" [disabled]="formdata.invalid || saving">
+          {{ saving ? 'Saving...' : (editId ? 'Save changes' : 'Add goal') }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="goals-list">
+    <div class="card" *ngIf="loading">
+      <div class="empty-state">
+        <i class="pi pi-spin pi-spinner"></i>
+        Loading your goals...
+      </div>
+    </div>
+
+    <ng-container *ngIf="!loading">
+      <div class="goal-grid" *ngIf="sortedGoals.length > 0; else noGoals">
+        <app-goal-card *ngFor="let goal of sortedGoals; trackBy: trackById"
+                       [goal]="goal"
+                       [currency]="currency"
+                       (addMoney)="onAddMoney($event)"
+                       (edit)="onEdit($event)"
+                       (remove)="onRemove($event)"></app-goal-card>
+      </div>
+
+      <ng-template #noGoals>
+        <div class="card">
+          <div class="empty-state">
+            <i class="pi pi-flag"></i>
+            <p>You have not set any savings goals yet.</p>
+          </div>
+        </div>
+      </ng-template>
+    </ng-container>
+  </div>
+</div>

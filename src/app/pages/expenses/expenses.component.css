@@ -1,0 +1,108 @@
+.filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filters .field {
+  margin-bottom: 0;
+  min-width: 190px;
+}
+
+.clear-button {
+  padding: 11px 16px;
+}
+
+.filter-total {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 14px;
+}
+
+.filter-total strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 19px;
+  color: var(--bt-primary);
+}
+
+.filter-total-label {
+  color: var(--bt-muted);
+}
+
+.list-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+:host ::ng-deep .filter-dropdown {
+  width: 100%;
+  border-radius: 10px;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-thead > tr > th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+  padding: 14px 22px;
+  background: #FBFCFC;
+  border-bottom: 1px solid var(--bt-border);
+}
+
+:host ::ng-deep .p-datatable .p-datatable-thead > tr > th.right {
+  text-align: right;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--bt-border);
+  vertical-align: middle;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr:last-child > td {
+  border-bottom: none;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr:hover > td {
+  background: #FAFCFC;
+}
+
+.expense-title {
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.badge-recurring i {
+  font-size: 11px;
+  margin-right: 4px;
+}
+
+.muted {
+  color: var(--bt-muted);
+}
+
+.right {
+  text-align: right;
+}
+
+.amount {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.row-button {
+  font-size: 13px;
+  padding: 7px 12px;
+  margin-left: 6px;
+}
+
+.empty-state p {
+  margin: 0 0 16px 0;
+}

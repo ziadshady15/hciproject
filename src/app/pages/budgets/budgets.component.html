@@ -1,0 +1,98 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Budgets</h1>
+    <p class="page-subtitle">Set a monthly limit per category and watch what you have left.</p>
+  </div>
+  <div class="header-total">
+    <span class="header-total-label">Spent this month</span>
+    <strong>{{ totalSpent() | currency: currency : 'symbol' : '1.2-2' }}</strong>
+    <span class="header-total-label">of {{ totalLimit() | currency: currency : 'symbol' : '1.2-2' }}</span>
+  </div>
+</div>
+
+<div class="budgets-layout">
+  <div class="card form-card">
+    <h2 class="card-title">{{ editId ? 'Edit budget' : 'New budget' }}</h2>
+
+    <form [formGroup]="formdata" (ngSubmit)="onSubmit()">
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" formControlName="category"
+                [ngClass]="{ 'invalid': formdata.get('category')?.invalid && formdata.get('category')?.touched }">
+          <option value="">Choose a category</option>
+          <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+        </select>
+        <div class="error" *ngIf="formdata.get('category')?.invalid && formdata.get('category')?.touched">
+          <span *ngIf="formdata.get('category')?.errors?.['required']">Category is required.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="limit">Monthly limit</label>
+        <input id="limit" type="number" step="1" formControlName="limit" placeholder="0"
+               [ngClass]="{ 'invalid': formdata.get('limit')?.invalid && formdata.get('limit')?.touched }">
+        <div class="error" *ngIf="formdata.get('limit')?.invalid && formdata.get('limit')?.touched">
+          <span *ngIf="formdata.get('limit')?.errors?.['required']">A limit is required.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="month">Month</label>
+        <input id="month" type="month" formControlName="month"
+               [ngClass]="{ 'invalid': formdata.get('month')?.invalid && formdata.get('month')?.touched }">
+        <div class="error" *ngIf="formdata.get('month')?.invalid && formdata.get('month')?.touched">
+          <span *ngIf="formdata.get('month')?.errors?.['required']">Month is required.</span>
+          <span *ngIf="formdata.get('month')?.errors?.['pattern']">Use the format YYYY-MM.</span>
+        </div>
+      </div>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="form-actions">
+        <button pButton type="button" class="bt-button bt-button-ghost" *ngIf="editId" (click)="onCancelEdit()">
+          Cancel
+        </button>
+        <button pButton type="submit" class="bt-button" [disabled]="formdata.invalid || saving">
+          {{ saving ? 'Saving...' : (editId ? 'Save changes' : 'Add budget') }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="budgets-list">
+    <div class="card list-toolbar">
+      <div class="field">
+        <label for="monthFilter">Showing month</label>
+        <p-dropdown inputId="monthFilter" [options]="monthOptions()" [(ngModel)]="selectedMonth"
+                    [ngModelOptions]="{ standalone: true }" styleClass="filter-dropdown"></p-dropdown>
+      </div>
+    </div>
+
+    <div class="card" *ngIf="loading">
+      <div class="empty-state">
+        <i class="pi pi-spin pi-spinner"></i>
+        Loading your budgets...
+      </div>
+    </div>
+
+    <ng-container *ngIf="!loading">
+      <div class="budget-grid" *ngIf="visibleBudgets().length > 0; else noBudgets">
+        <app-budget-card *ngFor="let budget of visibleBudgets(); trackBy: trackById"
+                         [budget]="budget"
+                         [spent]="spentFor(budget)"
+                         [currency]="currency"
+                         (edit)="onEdit($event)"
+                         (remove)="onRemove($event)"></app-budget-card>
+      </div>
+
+      <ng-template #noBudgets>
+        <div class="card">
+          <div class="empty-state">
+            <i class="pi pi-wallet"></i>
+            <p>No budgets set for {{ monthLabel(selectedMonth) }}.</p>
+          </div>
+        </div>
+      </ng-template>
+    </ng-container>
+  </div>
+</div>

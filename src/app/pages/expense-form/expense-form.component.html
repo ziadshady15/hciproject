@@ -1,0 +1,69 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ editMode ? 'Edit expense' : 'Add expense' }}</h1>
+    <p class="page-subtitle">
+      {{ editMode ? 'Update the details of this transaction.' : 'Record a new transaction in your tracker.' }}
+    </p>
+  </div>
+</div>
+
+<div class="card form-card">
+  <form [formGroup]="formdata" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label for="title">Title</label>
+      <input id="title" type="text" formControlName="title" placeholder="Carrefour groceries"
+             [ngClass]="{ 'invalid': formdata.get('title')?.invalid && formdata.get('title')?.touched }">
+      <div class="error" *ngIf="formdata.get('title')?.invalid && formdata.get('title')?.touched">
+        <span *ngIf="formdata.get('title')?.errors?.['required']">Title is required.</span>
+        <span *ngIf="formdata.get('title')?.errors?.['minlength']">Title must be at least 3 characters.</span>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" step="0.01" formControlName="amount" placeholder="0.00"
+               [ngClass]="{ 'invalid': formdata.get('amount')?.invalid && formdata.get('amount')?.touched }">
+        <div class="error" *ngIf="formdata.get('amount')?.invalid && formdata.get('amount')?.touched">
+          <span *ngIf="formdata.get('amount')?.errors?.['required']">Amount is required.</span>
+          <span *ngIf="formdata.get('amount')?.errors?.['min']">Amount must be greater than zero.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" type="date" formControlName="date"
+               [ngClass]="{ 'invalid': formdata.get('date')?.invalid && formdata.get('date')?.touched }">
+        <div class="error" *ngIf="formdata.get('date')?.invalid && formdata.get('date')?.touched">
+          <span *ngIf="formdata.get('date')?.errors?.['required']">Date is required.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" formControlName="category"
+              [ngClass]="{ 'invalid': formdata.get('category')?.invalid && formdata.get('category')?.touched }">
+        <option value="">Choose a category</option>
+        <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+      </select>
+      <div class="error" *ngIf="formdata.get('category')?.invalid && formdata.get('category')?.touched">
+        <span *ngIf="formdata.get('category')?.errors?.['required']">Category is required.</span>
+      </div>
+    </div>
+
+    <div class="field-checkbox">
+      <input id="recurring" type="checkbox" formControlName="recurring">
+      <label for="recurring">This is a recurring expense</label>
+    </div>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="form-actions">
+      <button type="button" class="bt-button bt-button-ghost" (click)="onCancel()">Cancel</button>
+      <button type="submit" class="bt-button" [disabled]="formdata.invalid || loading">
+        {{ loading ? 'Saving...' : (editMode ? 'Save changes' : 'Add expense') }}
+      </button>
+    </div>
+  </form>
+</div>

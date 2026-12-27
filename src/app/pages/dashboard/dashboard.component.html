@@ -1,0 +1,158 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle" *ngIf="user">
+      {{ greeting }}, {{ user.name }} &mdash; here's your money this month.
+    </p>
+  </div>
+
+  <div class="header-tools">
+    <div class="field month-field">
+      <label for="month">Month</label>
+      <p-dropdown inputId="month" [options]="monthOptions" [(ngModel)]="selectedMonth"
+                  (onChange)="onMonthChange()" styleClass="filter-dropdown"></p-dropdown>
+    </div>
+    <a pButton class="bt-button" routerLink="/expenses/new">
+      <i class="pi pi-plus"></i>
+      Add expense
+    </a>
+  </div>
+</div>
+
+<div class="summary-grid">
+  <app-summary-card label="Income" [value]="totalIncome" [currency]="currency"
+                    [hint]="monthIncomes.length + ' entries this month'"></app-summary-card>
+
+  <app-summary-card label="Expenses" [value]="totalExpenses" [currency]="currency"
+                    [hint]="monthExpenses.length + ' transactions this month'"></app-summary-card>
+
+  <app-summary-card label="Balance" [value]="balance" [currency]="currency"
+                    [tone]="balance < 0 ? 'danger' : 'positive'"
+                    [hint]="(savedPercent | percent: '1.0-0') + ' of income saved'"></app-summary-card>
+
+  <app-summary-card label="Goals saved" [value]="totalSaved" [currency]="currency"
+                    [tone]="'positive'"
+                    [hint]="goals.length + ' active goals'"></app-summary-card>
+</div>
+
+<div class="chart-row">
+  <div class="card chart-card">
+    <h2 class="card-title">Income vs expenses</h2>
+    <div class="chart-holder">
+      <p-chart type="bar" [data]="barData" [options]="barOptions" height="260px"></p-chart>
+    </div>
+  </div>
+
+  <div class="card chart-card">
+    <h2 class="card-title">Spending by category</h2>
+    <div class="chart-holder" *ngIf="hasCategoryData; else noCategoryData">
+      <p-chart type="doughnut" [data]="doughnutData" [options]="doughnutOptions" height="260px"></p-chart>
+    </div>
+    <ng-template #noCategoryData>
+      <div class="empty-state">
+        <i class="pi pi-chart-pie"></i>
+        <p>No expenses recorded for {{ monthLabel(selectedMonth) }}.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<div class="panel-row">
+  <div class="card">
+    <div class="panel-head">
+      <h2 class="card-title">Budgets this month</h2>
+      <a routerLink="/budgets">Manage</a>
+    </div>
+
+    <div class="panel-list" *ngIf="monthBudgets.length > 0; else noBudgets">
+      <div class="panel-item" *ngFor="let budget of monthBudgets; trackBy: trackById">
+        <div class="panel-item-head">
+          <strong>{{ budget.category }}</strong>
+          <span class="muted">
+            {{ spentFor(budget) | currency: currency : 'symbol' : '1.0-0' }} /
+            {{ budget.limit | currency: currency : 'symbol' : '1.0-0' }}
+          </span>
+        </div>
+        <app-progress-bar
+          [percent]="budget.limit > 0 ? (spentFor(budget) / budget.limit) * 100 : 0"
+          [status]="spentFor(budget) > budget.limit ? 'over' : (spentFor(budget) / budget.limit >= 0.85 ? 'warning' : 'safe')">
+        </app-progress-bar>
+        <span class="panel-note"
+              [ngClass]="spentFor(budget) > budget.limit ? 'over' : (spentFor(budget) / budget.limit >= 0.85 ? 'warning' : 'safe')">
+          {{ (budget.limit > 0 ? (spentFor(budget) / budget.limit) * 100 : 0) | budgetStatus }}
+          &middot;
+          {{ (budget.limit > 0 ? spentFor(budget) / budget.limit : 0) | percent: '1.0-0' }} used
+        </span>
+      </div>
+    </div>
+
+    <ng-template #noBudgets>
+      <div class="empty-state">
+        <i class="pi pi-wallet"></i>
+        <p>No budgets set for {{ monthLabel(selectedMonth) }}.</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="card">
+    <div class="panel-head">
+      <h2 class="card-title">Savings goals</h2>
+      <a routerLink="/goals">View all</a>
+    </div>
+
+    <div class="panel-list" *ngIf="sortedGoals.length > 0; else noGoals">
+      <div class="panel-item" *ngFor="let goal of sortedGoals; trackBy: trackById">
+        <div class="panel-item-head">
+          <strong>{{ goal.name }}</strong>
+          <span class="goal-percent">
+            {{ (goal.targetAmount > 0 ? goal.savedAmount / goal.targetAmount : 0) | percent: '1.0-0' }}
+          </span>
+        </div>
+        <app-progress-bar
+          [percent]="goal.targetAmount > 0 ? (goal.savedAmount / goal.targetAmount) * 100 : 0"
+          status="safe"></app-progress-bar>
+        <span class="panel-note muted">
+          {{ goal.savedAmount | currency: currency : 'symbol' : '1.0-0' }} of
+          {{ goal.targetAmount | currency: currency : 'symbol' : '1.0-0' }} &middot;
+          by {{ goal.deadline | date: 'MMM yyyy' }}
+        </span>
+      </div>
+    </div>
+
+    <ng-template #noGoals>
+      <div class="empty-state">
+        <i class="pi pi-flag"></i>
+        <p>No savings goals yet.</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="card">
+    <div class="panel-head">
+      <h2 class="card-title">Recent transactions</h2>
+      <a routerLink="/expenses">See all</a>
+    </div>
+
+    <div class="panel-list" *ngIf="recentTransactions.length > 0; else noTransactions">
+      <div class="transaction" *ngFor="let item of recentTransactions; trackBy: trackByTitle">
+        <div>
+          <strong>{{ item.title }}</strong>
+          <p class="transaction-meta">
+            {{ item.date | date: 'dd MMM' }} &middot; {{ item.category }}
+          </p>
+        </div>
+        <span class="transaction-amount" [ngClass]="item.kind" [ngSwitch]="item.kind">
+          <span *ngSwitchCase="'income'">+ {{ item.amount | currency: currency : 'symbol' : '1.0-0' }}</span>
+          <span *ngSwitchDefault>&minus; {{ item.amount | currency: currency : 'symbol' : '1.0-0' }}</span>
+        </span>
+      </div>
+    </div>
+
+    <ng-template #noTransactions>
+      <div class="empty-state">
+        <i class="pi pi-inbox"></i>
+        <p>Nothing recorded yet.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

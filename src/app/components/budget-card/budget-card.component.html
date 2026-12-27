@@ -1,0 +1,40 @@
+<div class="card budget-card" [ngClass]="status">
+  <div class="budget-head">
+    <div>
+      <h3 class="budget-category">{{ budget.category }}</h3>
+      <p class="budget-month">{{ budget.month + '-01' | date: 'MMMM yyyy' }}</p>
+    </div>
+    <span class="badge status-badge" [ngClass]="status">{{ percentUsed | budgetStatus }}</span>
+  </div>
+
+  <div class="budget-amounts">
+    <strong>{{ spent | currency: currency : 'symbol' : '1.2-2' }}</strong>
+    <span class="muted">of {{ budget.limit | currency: currency : 'symbol' : '1.2-2' }}</span>
+  </div>
+
+  <app-progress-bar [percent]="percentUsed" [status]="status"></app-progress-bar>
+
+  <p class="budget-note" [ngClass]="status" [ngSwitch]="status">
+    <span *ngSwitchCase="'over'">
+      Over budget by {{ -remaining | currency: currency : 'symbol' : '1.2-2' }}
+    </span>
+    <span *ngSwitchCase="'warning'">
+      Close to limit &mdash; {{ percentUsed / 100 | percent: '1.0-0' }} used
+    </span>
+    <span *ngSwitchDefault>
+      {{ percentUsed / 100 | percent: '1.0-0' }} used &middot;
+      {{ remaining | currency: currency : 'symbol' : '1.2-2' }} left
+    </span>
+  </p>
+
+  <div class="budget-actions">
+    <button pButton type="button" class="bt-button bt-button-ghost row-button" (click)="onEdit()">
+      <i class="pi pi-pencil"></i>
+      Edit
+    </button>
+    <button pButton type="button" class="bt-button bt-button-danger row-button" (click)="onRemove()">
+      <i class="pi pi-trash"></i>
+      Delete
+    </button>
+  </div>
+</div>

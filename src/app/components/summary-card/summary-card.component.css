@@ -1,0 +1,40 @@
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--bt-muted);
+}
+
+.summary-value {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.summary-hint {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bt-muted);
+}
+
+.summary-hint.positive {
+  color: var(--bt-primary);
+}
+
+.summary-hint.negative {
+  color: var(--bt-warning);
+}
+
+.summary-hint.danger {
+  color: var(--bt-danger);
+}

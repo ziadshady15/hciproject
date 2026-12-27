@@ -1,0 +1,82 @@
+.budget-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.budget-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.budget-category {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.budget-month {
+  margin: 3px 0 0 0;
+  font-size: 13px;
+  color: var(--bt-muted);
+}
+
+.status-badge.safe {
+  background: #E6F4F2;
+  color: var(--bt-primary);
+}
+
+.status-badge.warning {
+  background: #FDF1E3;
+  color: var(--bt-warning);
+}
+
+.status-badge.over {
+  background: #FDECEC;
+  color: var(--bt-danger);
+}
+
+.budget-amounts {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.budget-amounts strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+}
+
+.muted {
+  color: var(--bt-muted);
+  font-size: 14px;
+}
+
+.budget-note {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bt-primary);
+}
+
+.budget-note.warning {
+  color: var(--bt-warning);
+}
+
+.budget-note.over {
+  color: var(--bt-danger);
+}
+
+.budget-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--bt-border);
+  padding-top: 12px;
+}
+
+.row-button {
+  font-size: 13px;
+  padding: 7px 12px;
+}
